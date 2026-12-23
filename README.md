@@ -1,4 +1,11 @@
-# A0
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/dusk-dark.png">
+    <img src="assets/dusk.png" alt="Dusk, the A0 logo" width="112" height="112">
+  </picture>
+</p>
+
+<h1 align="center">A0</h1>
 
 A0 is an experimental programming language for AI coding agents. Its compiler exposes structured diagnostics and function inspection. An agent can read the current instruction for a binding, submit a patch against that instruction, and run the checked candidate. A stale patch is rejected before an output file is created.
 
