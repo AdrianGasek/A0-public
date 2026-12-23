@@ -1,11 +1,4 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/dusk-dark.png">
-    <img src="assets/dusk.png" alt="Dusk, the A0 logo" width="112" height="112">
-  </picture>
-</p>
-
-<h1 align="center">A0</h1>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dusk-dark.png"><img src="assets/dusk.png" alt="Dusk logo" width="44" height="44" align="middle"></picture> A0 - Agent-ZERO language</h1>
 
 A0 is an experimental programming language for AI coding agents. Its compiler exposes structured diagnostics and function inspection. An agent can read the current instruction for a binding, submit a patch against that instruction, and run the checked candidate. A stale patch is rejected before an output file is created.
 
@@ -25,7 +18,7 @@ The experiments will tell us where this design helps, what extra context costs, 
 
 ## Why A0?
 
-The **A** is for **agent**, the intended author of an A0 program. The **0** is a starting point. We begin with a small language and add features as examples and experiments show a need for them. The language is called **A0**, with a zero, and its source files use the `.a0` extension.
+**A0** is short for **Agent-ZERO**. **Agent** names the intended author of an A0 program. **ZERO** marks the starting point. We begin with a small language and add features as examples and experiments show a need for them. A0 source files use the `.a0` extension.
 
 ## Quick start
 
