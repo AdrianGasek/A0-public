@@ -4,6 +4,22 @@ A0 is an experimental programming language for AI coding agents. Its compiler ex
 
 The compiler checks types and value ownership, accounts for execution steps, and generates Rust for native builds. Generated programs do not require an AI model or a tracing garbage collector. Three desktop examples use A0 for application logic and a shared Rust host for the interface.
 
+## Mission
+
+A coding agent should be able to see what it is changing, check whether the change is valid, and explain the result. A0 explores how much of that work the language and compiler can make explicit. The compiler provides a small, structured view of the relevant code and checks the proposed edit against the program the agent actually read.
+
+We want to make three parts of that workflow easier to verify.
+
+- **Read.** Inspect the relevant function and its dependencies before editing. Measure how much context an agent needs to predict behavior and identify the right place to make a change.
+- **Repair.** Use structured diagnostics and checked patches to make focused changes. Compare first-pass repair success, unintended changes, and cost per successful repair under controlled conditions.
+- **Run.** Turn checked programs into native executables. Use command-line and desktop examples to exercise the language against real program behavior.
+
+The experiments will tell us where this design helps, what extra context costs, and which errors agents still miss.
+
+## Why A0?
+
+The **A** is for **agent**, the intended author of an A0 program. The **0** is a starting point. We begin with a small language and add features as examples and experiments show a need for them. The language is called **A0**, with a zero, and its source files use the `.a0` extension.
+
 ## Quick start
 
 Install [rustup](https://rustup.rs/). On Windows, install the Visual Studio C++ Build Tools and Windows SDK for the MSVC toolchain. On macOS, install the Xcode command-line tools. On Linux, install a C toolchain and pkg-config. The desktop examples also need OpenGL and a graphical session. The first Cargo build downloads the pinned Rust toolchain and dependencies.
