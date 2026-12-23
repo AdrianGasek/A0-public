@@ -1,0 +1,20 @@
+fn append old:buf item:i64 -> buf
+  updated = push old item
+  ret updated
+end
+
+fn read data:buf index:i64 -> i64
+  item = get data index
+  ret item
+end
+
+fn samples -> i64
+  a = buf
+  b = push a 10
+  next_index = len b
+  first = get b 0
+  c = call append b 20
+  last = get c next_index
+  delta = sub last first
+  ret delta
+end

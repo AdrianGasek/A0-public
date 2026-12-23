@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "init": "init",
+  "view": "view",
+  "inputs": ["converted", "from_celsius"],
+  "rows": [
+    [
+      {"id": "celsius", "kind": "button", "label": "Celsius to Fahrenheit", "on": "use_celsius"},
+      {"id": "fahrenheit", "kind": "button", "label": "Fahrenheit to Celsius", "on": "use_fahrenheit"}
+    ],
+    [{"id": "temperature", "kind": "input", "label": "Temperature", "payload": "text", "on": "enter"}],
+    [{"id": "result", "kind": "label", "label": "Result", "value": "answer"}]
+  ]
+}

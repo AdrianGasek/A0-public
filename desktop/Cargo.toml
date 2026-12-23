@@ -1,0 +1,12 @@
+[package]
+name = "a0-desktop"
+version = "0.2.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+eframe = { version = "=0.38.0", default-features = false, features = ["default_fonts", "glow", "x11", "wayland"] }
+
+[build-dependencies]
+a0c = { path = ".." }

@@ -1,0 +1,6 @@
+import ratio.a0 ratio@v1 safe_ratio as divide
+
+fn main -> i64
+  result = call divide 12 0
+  ret result
+end

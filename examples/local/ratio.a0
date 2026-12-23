@@ -1,0 +1,15 @@
+library ratio@v1 safe_ratio
+fn zero x:i64 y:i64 -> i64
+  ret 0
+end
+
+fn divide x:i64 y:i64 -> i64
+  value = div x y
+  ret value
+end
+
+fn safe_ratio x:i64 y:i64 -> i64
+  empty = eq y 0
+  result = branch empty zero divide x y
+  ret result
+end

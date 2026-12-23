@@ -1,0 +1,24 @@
+record state data:buf selected:i64
+
+fn init -> state
+  empty = buf
+  one = push empty 12
+  two = push one 34
+  s = make state data:two selected:1
+  ret s
+end
+
+fn current s:state -> i64
+  first = read s selected
+  second = read s selected
+  index = min first second
+  items = take s data
+  value = get items index
+  ret value
+end
+
+fn main -> i64
+  s = call init
+  value = call current s
+  ret value
+end

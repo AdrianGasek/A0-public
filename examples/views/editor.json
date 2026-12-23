@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "init": "init",
+  "view": "view",
+  "inputs": ["selected", "sum", "undo_index"],
+  "rows": [
+    [{"id": "sum", "kind": "label", "label": "Sum", "value": "sum"}],
+    [{"id": "numbers", "kind": "list", "label": "Numbers", "items": "data", "selected": "selected", "rows": 12, "on": "update.select"}],
+    [
+      {"id": "value", "kind": "input", "label": "New integer", "payload": "i64", "on": "update.edit"},
+      {"id": "undo", "kind": "button", "label": "Undo", "on": "update.undo", "enabled": "can_undo"}
+    ]
+  ]
+}

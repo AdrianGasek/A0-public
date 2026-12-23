@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "init": "init",
+  "view": "view",
+  "inputs": ["state"],
+  "rows": [
+    [{"id": "capacity", "kind": "meter", "label": "Texture memory (MiB)", "used": "used", "left": "left"}],
+    [
+      {"id": "used", "kind": "label", "label": "Used (MiB)", "value": "used"},
+      {"id": "available", "kind": "label", "label": "Available (MiB)", "value": "left"},
+      {"id": "texture_size", "kind": "label", "label": "Per texture (MiB)", "value": "unit"}
+    ],
+    [
+      {"id": "reset", "kind": "button", "label": "Reset", "on": "update.reset", "shortcut": "r"},
+      {"id": "remove", "kind": "button", "label": "Remove", "on": "update.remove", "shortcut": "left"},
+      {"id": "add", "kind": "button", "label": "Add", "on": "update.add", "shortcut": "right"}
+    ]
+  ]
+}

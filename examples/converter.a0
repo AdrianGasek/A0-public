@@ -1,0 +1,105 @@
+record state value:i64 converted:i64 from_celsius:bool
+record display answer:text
+
+fn init -> state
+  next = call recalculate 0 true
+  ret next
+end
+
+fn enter current:state input:text -> state
+  direction = read current from_celsius
+  value = parse_decimal input 2
+  next = call recalculate value direction
+  ret next
+end
+
+fn use_celsius current:state -> state
+  value = read current value
+  next = call recalculate value true
+  ret next
+end
+
+fn use_fahrenheit current:state -> state
+  value = read current value
+  next = call recalculate value false
+  ret next
+end
+
+fn recalculate value:i64 direction:bool -> state
+  converted = branch direction to_fahrenheit to_celsius value
+  next = make state value:value converted:converted from_celsius:direction
+  ret next
+end
+
+fn to_fahrenheit value:i64 -> i64
+  # Split the offset to avoid overflow before a representable result.
+  quotient = div value 5
+  remainder = rem value 5
+  negative = lt value 0
+  shift = select negative 356 355
+  remainder_offset = select negative -4 5
+  shifted = add quotient shift
+  whole = mul shifted 9
+  fraction = scale remainder 9 5
+  adjusted = add fraction remainder_offset
+  next = add whole adjusted
+  ret next
+end
+
+fn to_celsius value:i64 -> i64
+  quotient = div value 9
+  remainder = rem value 9
+  whole = mul quotient 5
+  shifted = sub remainder 3200
+  fraction = scale shifted 5 9
+  next = add whole fraction
+  ret next
+end
+
+fn view converted:i64 direction:bool -> display
+  number = format_decimal converted 2
+  unit = branch direction fahrenheit_label celsius_label
+  label = concat number unit
+  next = make display answer:label
+  ret next
+end
+
+fn fahrenheit_label -> text
+  ret " °F"
+end
+
+fn celsius_label -> text
+  ret " °C"
+end
+
+fn test_zero_celsius -> bool
+  initial = call init
+  state = call enter initial "0"
+  value = read state converted
+  passed = eq value 3200
+  ret passed
+end
+
+fn test_negative_celsius -> bool
+  initial = call init
+  state = call enter initial "-40"
+  value = read state converted
+  passed = eq value -4000
+  ret passed
+end
+
+fn test_boiling_fahrenheit -> bool
+  initial = call init
+  fahrenheit = call use_fahrenheit initial
+  state = call enter fahrenheit "212"
+  value = read state converted
+  passed = eq value 10000
+  ret passed
+end
+
+fn test_round_trip -> bool
+  fahrenheit = call to_fahrenheit 1234
+  celsius = call to_celsius fahrenheit
+  passed = eq celsius 1234
+  ret passed
+end

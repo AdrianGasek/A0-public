@@ -1,0 +1,61 @@
+desktop meter reset remove add
+enum action reset:0 remove:1 add:2
+record display used:i64 left:i64 unit:i64
+
+fn init -> i64
+  ret 12
+end
+
+fn update count:i64 action:action payload:i64 -> i64
+  reset = eq action action.reset
+  next = branch reset clear reserve count
+  remove = eq action action.remove
+  less = call free count
+  result = select remove less next
+  ret result
+end
+
+fn view count:i64 -> display
+  used = call cost count
+  left = call available count
+  unit = call cost 1
+  result = make display used:used left:left unit:unit
+  ret result
+end
+
+# A 4096 x 4096 RGBA8 image without mipmaps or padding. MiB, not MB.
+fn cost textures:i64 -> i64
+  pixels = mul 4096 4096
+  bytes = mul pixels 4
+  per_texture = div bytes 1048576
+  total = mul textures per_texture
+  ret total
+end
+
+fn reserve count:i64 -> i64
+  next = add count 1
+  capped = min next 32
+  ret capped
+end
+
+fn free count:i64 -> i64
+  less = sub count 1
+  remaining = max less 0
+  ret remaining
+end
+
+fn clear count:i64 -> i64
+  ret 0
+end
+
+fn available count:i64 -> i64
+  used = call cost count
+  left = sub 2048 used
+  ret left
+end
+
+fn fits count:i64 -> bool
+  left = call available count
+  enough = lt -1 left
+  ret enough
+end

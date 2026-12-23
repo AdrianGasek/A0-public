@@ -1,0 +1,1 @@
+{"function":"main","binding":"result","expect":"call safe_ratio 84 2","replace":"call safe_ratio 84 0"}

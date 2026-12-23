@@ -1,0 +1,26 @@
+[workspace]
+members = ["desktop"]
+default-members = ["."]
+resolver = "3"
+
+[package]
+name = "a0c"
+version = "0.2.0"
+edition = "2024"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+ctrlc = { version = "3.5.4", features = ["termination"] }
+job-limits = "0.1.0"
+serde_core = "1.0.230"
+serde_json = { version = "1.0.157", features = ["raw_value"] }
+sha2 = { version = "0.10", default-features = false }
+tempfile = { version = "3.27", default-features = false }
+
+[profile.release]
+overflow-checks = true
+strip = "debuginfo"
+
+[target.'cfg(unix)'.dependencies]
+rustix = { version = "1.1.6", features = ["fs"] }

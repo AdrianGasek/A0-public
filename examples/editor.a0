@@ -1,0 +1,105 @@
+desktop list select edit undo checked_sum_edit
+record state data:buf selected:i64 sum:i64 undo_index:option<i64> undo_value:i64
+enum action select:0 edit:1 undo:2
+record display selected:i64 sum:i64 can_undo:bool
+
+record delta selected:i64 index:option<i64> value:i64 undo_index:option<i64> undo_value:i64
+
+fn init -> state
+  empty = buf
+  one = push empty 12
+  data = push one 34
+  absent = none
+  s = call assemble data 1 absent 0
+  ret s
+end
+
+fn assemble data:buf selected:i64 index:option<i64> old:i64 -> state
+  # A failed checked sum aborts the candidate before the host commits it.
+  total = fold data 0 plus
+  s = make state data:data selected:selected sum:total undo_index:index undo_value:old
+  ret s
+end
+
+fn plus acc:i64 item:i64 -> i64
+  total = add acc item
+  ret total
+end
+
+fn view selected:i64 sum:i64 undo_index:option<i64> -> display
+  enabled = is_some undo_index
+  result = make display selected:selected sum:sum can_undo:enabled
+  ret result
+end
+
+# The desktop and the owned update share one event plan. An absent
+# write index leaves the data and its cached sum unchanged.
+fn plan_edit data:&buf selected:i64 saved:option<i64> old:i64 action:action payload:i64 -> delta
+  result = match action select:select_item edit:edit_item undo:undo_edit data selected saved old payload
+  ret result
+end
+
+fn select_item data:&buf selected:i64 saved:option<i64> old:i64 payload:i64 -> delta
+  checked = get data payload
+  absent = none
+  result = make delta selected:payload index:absent value:old undo_index:saved undo_value:old
+  ret result
+end
+
+fn edit_item data:&buf selected:i64 saved:option<i64> old:i64 payload:i64 -> delta
+  checked = get data selected
+  target = some selected
+  previous = is_some saved
+  result = make delta selected:selected index:target value:payload undo_index:target undo_value:checked
+  ret result
+end
+
+fn undo_edit data:&buf selected:i64 saved:option<i64> old:i64 payload:i64 -> delta
+  checked = get data selected
+  absent = none
+  restoring = is_some saved
+  previous = select restoring 0 old
+  result = make delta selected:selected index:saved value:old undo_index:absent undo_value:previous
+  ret result
+end
+
+fn update s:state action:action payload:i64 -> state
+  selected = read s selected
+  saved = read s undo_index
+  old = read s undo_value
+  sum = read s sum
+  data = take s data
+  plan = call plan_edit data selected saved old action payload
+  index = read plan index
+  write = is_some index
+  next = branch write replace keep data plan sum
+  ret next
+end
+
+fn keep data:buf plan:delta sum:i64 -> state
+  selected = read plan selected
+  saved = read plan undo_index
+  old = read plan undo_value
+  next = make state data:data selected:selected sum:sum undo_index:saved undo_value:old
+  ret next
+end
+
+fn replace data:buf plan:delta sum:i64 -> state
+  selected = read plan selected
+  index = read plan index
+  value = read plan value
+  target = unwrap_or index selected
+  changed = set data target value
+  undo_index = read plan undo_index
+  undo_value = read plan undo_value
+  next = call assemble changed selected undo_index undo_value
+  ret next
+end
+
+fn test_edit_sum -> bool
+  original = call init
+  changed = call update original action.edit 5
+  total = read changed sum
+  correct = eq total 17
+  ret correct
+end
