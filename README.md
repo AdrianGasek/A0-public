@@ -1,4 +1,4 @@
-<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/dusk-dark.png"><img src="assets/dusk.png" alt="Dusk logo" width="44" height="44" align="middle"></picture> A0 - Agent-ZERO language</h1>
+<h1 align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-dark.png"><img src="assets/wordmark.png" alt="A0 - Agent-ZERO language" width="443" height="48"></picture></h1>
 
 A0 is an experimental programming language for AI coding agents. Its compiler exposes structured diagnostics and function inspection. An agent can read the current instruction for a binding, submit a patch against that instruction, and run the checked candidate. A stale patch is rejected before an output file is created.
 
